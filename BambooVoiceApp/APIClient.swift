@@ -27,7 +27,7 @@ class APIClient: ObservableObject {
     }
 
     private func dataTask(_ req: URLRequest) async throws -> (Data, HTTPURLResponse) {
-        let (data, resp) = try await withCheckedThrowingContinuation { cont in
+        let result: (Data, HTTPURLResponse) = try await withCheckedThrowingContinuation { (cont: CheckedContinuation<(Data, HTTPURLResponse), Error>) in
             URLSession.shared.dataTask(with: req) { data, response, error in
                 if let error = error { cont.resume(throwing: error); return }
                 guard let http = response as? HTTPURLResponse else {
@@ -36,6 +36,7 @@ class APIClient: ObservableObject {
                 cont.resume(returning: (data ?? Data(), http))
             }.resume()
         }
+        let (data, resp) = result
         guard resp.statusCode == 200 else {
             let txt = String(data: data, encoding: .utf8) ?? ""
             throw NSError(domain: "http", code: resp.statusCode,
@@ -129,7 +130,6 @@ class LoginWebView: NSObject, ObservableObject, WKNavigationDelegate, WKScriptMe
     override init() {
         let config = WKWebViewConfiguration()
         let content = WKUserContentController()
-        content.add(self, name: "tokenHook")
         let script = WKUserScript(source: """
             (function(){
               function report(){
@@ -145,6 +145,7 @@ class LoginWebView: NSObject, ObservableObject, WKNavigationDelegate, WKScriptMe
         content.addUserScript(script)
         self.webView = WKWebView(frame: .zero, configuration: config)
         super.init()
+        content.add(self, name: "tokenHook")
         self.webView.navigationDelegate = self
         load()
     }
