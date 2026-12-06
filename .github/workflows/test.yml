@@ -2,8 +2,8 @@ name: 测试构建机
 on:
   workflow_dispatch:
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  testmac:
+    runs-on: macos-14
     steps:
       - name: 输出测试
-        run: echo "构建机正常工作"
+        run: sw_vers && echo "macOS 构建机正常"
