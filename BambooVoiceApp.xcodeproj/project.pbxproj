@@ -69,7 +69,7 @@
 /* Begin PBXNativeTarget section */
 		A5000000000000000000001 /* BambooVoiceApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A7000000000000000000002 /* Build configuration list for PBXNativeTarget "BambooVoiceApp" */;
+			buildConfigurationList = A8000000000000000000002 /* Build configuration list for PBXNativeTarget "BambooVoiceApp" */;
 			buildPhases = (
 				A6000000000000000000001 /* Sources */,
 				A3000000000000000000001 /* Frameworks */,
@@ -99,7 +99,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A7000000000000000000001 /* Build configuration list for PBXProject "BambooVoiceApp" */;
+			buildConfigurationList = A8000000000000000000001 /* Build configuration list for PBXProject "BambooVoiceApp" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -237,7 +237,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A7000000000000000000001 /* Build configuration list for PBXProject "BambooVoiceApp" */ = {
+		A8000000000000000000001 /* Build configuration list for PBXProject "BambooVoiceApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A7000000000000000000001 /* Debug */,
@@ -246,7 +246,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A7000000000000000000002 /* Build configuration list for PBXNativeTarget "BambooVoiceApp" */ = {
+		A8000000000000000000002 /* Build configuration list for PBXNativeTarget "BambooVoiceApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A7000000000000000000004 /* Debug */,
