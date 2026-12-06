@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WebKit
 
 struct ChatMessage: Identifiable {
     let id = UUID()
@@ -318,7 +319,7 @@ struct RoundedCorner: Shape {
     func path(in rect: CGRect) -> Path {
         let p = UIBezierPath(roundedRect: rect, byRoundingCorners: corners,
                              cornerRadii: CGSize(width: radius, height: radius))
-        return Path(cgPath: p.cgPath)
+        return Path(p.cgPath)
     }
 }
 
