@@ -1,0 +1,76 @@
+name: 云端编译 Bamboo 语音助手 IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 生成日期前缀（如 1205）
+        id: date
+        run: echo "value=$(date +%m%d)" >> $GITHUB_OUTPUT
+
+      - name: 查看 Xcode 版本
+        run: xcodebuild -version
+
+      - name: 列出 schemes
+        run: xcodebuild -list -project BambooVoiceApp.xcodeproj
+
+      - name: 编译（不签名，供用户自行签名）
+        run: |
+          xcodebuild -project BambooVoiceApp.xcodeproj \
+            -scheme BambooVoiceApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ./build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log
+          if grep -q "BUILD FAILED" build.log; then echo "编译失败"; exit 1; fi
+
+      - name: 校验产物并打包为 IPA
+        run: |
+          APP="./build/Build/Products/Release-iphoneos/BambooVoiceApp.app"
+          echo "=== 校验 .app 结构 ==="
+          test -d "$APP" || { echo "缺少 .app"; exit 1; }
+          test -f "$APP/Info.plist" || { echo "缺少 Info.plist"; exit 1; }
+          BIN=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist")
+          test -f "$APP/$BIN" || { echo "缺少可执行文件 $BIN"; exit 1; }
+          echo "Bundle ID: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")"
+          echo "版本: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")"
+          echo "可执行文件: $BIN"
+          echo "文件大小: $(du -sh "$APP" | cut -f1)"
+          echo "=== 校验 Swift 源文件已编入 ==="
+          strings "$APP/$BIN" | grep -q "按住说话" && echo "界面文案已编入 ✅" || echo "警告：未找到界面文案"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -r -q "${{ steps.date.outputs.value }}_BambooVoiceApp.ipa" Payload
+          ls -lh *.ipa
+
+      - name: 上传 IPA 到 Actions 制品
+        uses: actions/upload-artifact@v4
+        with:
+          name: IPA-${{ steps.date.outputs.value }}
+          path: ./*.ipa
+          retention-days: 90
+
+      - name: 发布 Release 生成直接下载链接
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ steps.date.outputs.value }}
+          name: "Bamboo 语音助手 ${{ steps.date.outputs.value }}"
+          body: |
+            云端自动编译的未签名 IPA，文件名含日期前缀 ${{ steps.date.outputs.value }}。
+            请用你自己的方式签名后安装（免费 Apple ID 签名 7 天有效）。
+            已内置：云端语音识别 + 结合上下文整理成通顺文字 + 连你自己的服务器与资料库。
+          files: ./*.ipa

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bamboo 语音助手 · iPhone 安装指南</title>
+<style>
+  :root{--bg:#f5f5f7;--card:#fff;--txt:#1c1c1e;--sub:#6e6e73;--blue:#0a84ff;--orange:#ff9f0a;--green:#30d158;--red:#ff453a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.7;padding:16px;max-width:640px;margin:0 auto;font-size:15px}
+  h1{font-size:24px;margin-bottom:6px}
+  .lead{color:var(--sub);font-size:14px;margin-bottom:18px}
+  .card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+  .card h2{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .num{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .card p{margin:8px 0}
+  .step{background:#f0f6ff;border-left:3px solid var(--blue);padding:10px 12px;border-radius:8px;margin:10px 0}
+  .tip{background:#fff8ec;border-left:3px solid var(--orange);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+  .warn{background:#fff0f0;border-left:3px solid var(--red);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+  .ok{background:#eafaef;border-left:3px solid var(--green);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+  code{background:#f0f0f2;padding:2px 6px;border-radius:5px;font-size:13px;word-break:break-all}
+  a{color:var(--blue)}
+  ol,ul{margin:8px 0 8px 20px}
+  li{margin:5px 0}
+  .badge{display:inline-block;background:var(--blue);color:#fff;font-size:12px;padding:2px 10px;border-radius:12px;margin-left:6px}
+  .badge.free{background:var(--green)}
+  .divider{border-top:1px dashed #d0d0d4;margin:18px 0}
+  .small{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<h1>Bamboo 语音助手 · iPhone 安装指南</h1>
+<p class="lead">真实原生 App：底部「按住说话」大横条、系统语音识别、连你自己的服务器和账号。全程免费，用你自己的 Apple ID 签名，7 天续签一次。</p>
+
+<div class="card">
+  <h2><span class="num">0</span>先搞懂整体流程</h2>
+  <p>分两大阶段，<b>只需要一次电脑操作</b>，之后都在手机上：</p>
+  <div class="step">
+    <b>A. 云端编译出安装包（IPA）</b><br>
+    我给了你一套完整工程，传到 GitHub，云端免费编译器自动打出一个 IPA 安装包，你下载到电脑。
+  </div>
+  <div class="step">
+    <b>B. 装到手机并签名</b><br>
+    用电脑上的 iLoader（免费中文软件），登录你的 Apple ID，把 IPA 签名装进手机。之后配 SideStore 自动续签，就不用再碰电脑。
+  </div>
+  <div class="tip">💡 你有 Mac（M1）也可以用，但没有也能装——iLoader 支持 Windows 和 Mac 两种电脑。</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">1</span>云端编译：生成 IPA 安装包</h2>
+  <ol>
+    <li>电脑上打开 <a href="https://github.com/new">github.com/new</a>，注册/登录 GitHub 账号，新建一个仓库：
+      <ul>
+        <li>仓库名随便填，如 <code>bamboo-voice</code></li>
+        <li><b>务必选 Public（公开）</b>——公开的 macOS 编译器完全免费不限量；私有仓库免费额度很少。</li>
+        <li>勾选「Add a README file」，点 Create repository。</li>
+      </ul>
+    </li>
+    <li>下载我给你的工程压缩包 <code>BambooVoiceApp-iPhone工程.zip</code>，解压。</li>
+    <li>把解压出来的<b>所有文件</b>（包括隐藏的 <code>.github</code> 文件夹）拖进仓库网页上传，点 Commit changes。</li>
+    <li>点仓库顶部的 <b>Actions</b> 标签 → 左侧点「编译 Bamboo 语音助手 IPA」→ 右边点 <b>Run workflow</b> → 再点 Run。</li>
+    <li>等约 5–10 分钟，跑完后点进这次任务，往下拉到 <b>Artifacts</b>，下载 <code>BambooVoiceApp-IPA</code>（是个 zip）。</li>
+    <li>解压这个 zip，得到 <code>BambooVoiceApp.ipa</code>——这就是安装包。</li>
+  </ol>
+  <div class="tip">💡 如果 Actions 报错，把红色报错原文发我，我改配置文件。编译这一步每次都免费。</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span>电脑装 iLoader，签名装进手机</h2>
+  <ol>
+    <li>电脑下载 iLoader（免费、简体中文）：<a href="https://github.com/nab138/iloader/releases">github.com/nab138/iloader/releases</a><br>
+      <span class="small">Windows 用户先装好 iTunes（微软商店或官网版都行）。</span></li>
+    <li>数据线连接 iPhone，手机上点「信任此电脑」。</li>
+    <li>打开 iLoader → 语言切「简体中文」→ 左上角 Apple ID 栏<b>登录你自己的 Apple ID</b>（建议用一个专门的签名小号，别用主力号）。</li>
+    <li>设备栏选中你的 iPhone → Anisette 服务器选 <code>iloader</code> → 点「导入 IPA」→ 选刚才的 <code>BambooVoiceApp.ipa</code>。</li>
+    <li>等它自动签名安装，提示「操作完成」即可。</li>
+    <li>回手机桌面看到「Bamboo 语音助手」图标。首次打开提示"不受信任的开发者"：去 <b>设置 → 通用 → VPN与设备管理 → 开发者App → 信任</b>。</li>
+  </ol>
+  <div class="ok">✅ 到这步 App 已经能用了。免费签名 7 天有效，先打开试试：点「爱上学账号登录」登录一次，然后按住底部横条说话。</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span>（推荐）配自动续签，一劳永逸</h2>
+  <p>不想每 7 天连电脑？配一次 SideStore，以后手机自动续签：</p>
+  <ol>
+    <li>App Store 搜 <b>LocalDevVPN</b> 装上（搜不到需要外区 Apple ID），连接并保持开启。</li>
+    <li>iLoader 里点「管理配对文件」→「导出」，把配对文件发到手机保存。</li>
+    <li>iLoader 首页点「LiveContainer + SideStore」装进手机，同样去设置里信任开发者。</li>
+    <li>打开 LiveContainer → 左上角切到 SideStore → 权限全允许 → Get Started → 选「Select Pairing File」导入刚才的配对文件 → 登录同一个 Apple ID。</li>
+    <li>SideStore → My Apps → 点 <b>Refresh All</b>，天数刷新成 7 天、无报错即配置成功。</li>
+    <li>把 IPA 也导入 SideStore 或 LiveContainer 安装（这样续签时能一起刷新）。</li>
+    <li><b>自动续签</b>：打开「快捷指令」App → 新建 → 搜索 <code>SideStore</code> → 添加动作「刷新全部应用」→ 存为「续签」。再到「自动化」→ 新建 → 时间 → 设为每周一、周四 08:00 → 执行「续签」→ 关掉"运行前询问"。</li>
+  </ol>
+  <div class="tip">💡 续签的前提：手机连着 Wi-Fi、LocalDevVPN 开着。每周刷两次，就算某次失败还有一次兜底。</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="card">
+  <h2>App 怎么用</h2>
+  <ol>
+    <li>打开 App → 点「爱上学账号登录」→ 在弹出页面里用你的手机号 <code>13208108606</code> 和密码登录一次（和你在 Bamboo Agent 网页里一样）。</li>
+    <li>登录后进入聊天界面，顶部可切换模型。</li>
+    <li><b>按住底部「按住说话」大横条 → 说话 → 松手</b>，系统自动把话转成文字发给你的 AI，全程不用调键盘输入法。</li>
+    <li>在「设置 → 隐私与安全性」里允许语音识别和麦克风权限（首次会弹窗请求）。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>常见问题</h2>
+  <p><b>Q：7 天到了 App 打不开？</b><br>自动续签某轮没跑成。开 LocalDevVPN，手动进 SideStore 点一次 Refresh All 即恢复。</p>
+  <p><b>Q：提示"不受信任的开发者"？</b><br>设置 → 通用 → VPN与设备管理 → 信任你的 Apple ID。</p>
+  <p><b>Q：登录时提示 On-Device Anisette / 报错？</b><br>SideStore 设置 → User Customizations → 关掉 On-Device Anisette → 重启 → Anisette Servers 换个服务器重试。</p>
+  <p><b>Q：语音没反应？</b><br>确认麦克风和语音识别权限已开（设置→隐私与安全性→语音识别/麦克风）。</p>
+  <p><b>Q：要重新编译改地址/图标？</b><br>告诉我，我改好重新打包，你再传一次 GitHub 触发编译即可。</p>
+</div>
+
+<div class="warn">
+  <b>诚实说明</b>：我这边是 Linux 云环境，没有 Mac/Xcode，无法替你实际编译验证。工程结构、图标尺寸、pbxproj 引用我都逐项校验过是完整的标准配置。真实编译结果需要你在 GitHub Actions 上跑一次确认——报错就把原文发我，我直接改。
+</div>
+
+</body>
+</html>
